@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURUM | Luxury Saloon & Spa</title>
+    
+    <!-- Google Fonts for Luxury Feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Palette: Gilded Noir */
+            --color-bg: #0f0f0f;
+            --color-card: #1a1a1a;
+            --color-text: #f0f0f0;
+            --color-text-muted: #a0a0a0;
+            --color-gold: #d4af37;
+            --color-gold-hover: #b5952f;
+            --color-danger: #e74c3c;
+            --color-success: #27ae60;
+            
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Lato', sans-serif;
+            
+            --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UI Components --- */
+        .btn {
+            padding: 12px 24px;
+            border: 1px solid var(--color-gold);
+            background: transparent;
+            color: var(--color-gold);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: var(--color-gold);
+            color: var(--color-bg);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-primary {
+            background: var(--color-gold);
+            color: var(--color-bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-gold-hover);
+        }
+
+        .btn-danger {
+            border-color: var(--color-danger);
+            color: var(--color-danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--color-danger);
+            color: white;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: var(--color-bg);
+            border: 1px solid #333;
+            color: var(--color-text);
+            font-family: var(--font-body);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+
+        /* --- Layout --- */
+        header {
+            background: rgba(15, 15, 15, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--color-gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: var(--color-gold);
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+        }
+
+        main {
+            min-height: 80vh;
+            padding: 40px 5%;
+            position: relative;
+        }
+
+        /* --- Views Management --- */
+        .view-section {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Home View --- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://picsum.photos/seed/salonluxury/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            margin-bottom: 40px;
+            border: 1px solid #333;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #ddd;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--color-card);
+            padding: 30px;
+            border: 1px solid #333;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+        }
+
+        /* --- Auth View --- */
+        .auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: var(--color-card);
+            padding: 40px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            font-family: var(--font-heading);
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+
+        .auth-toggle {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        .auth-toggle span {
+            color: var(--color-gold);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* --- Booking View --- */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .service-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .service-card {
+            background: var(--color-card);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-card.selected {
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+        }
+
+        .booking-form-panel {
+            background: var(--color-card);
+            padding: 30px;
+            border: 1px solid #333;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .time-slot {
+            padding: 10px;
+            background: #222;
+            border: 1px solid #333;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .time-slot:hover {
+            border-color: var(--color-gold);
+        }
+
+        .time-slot.selected {
+            background: var(--color-gold);
+            color: var(--color-bg);
+            font-weight: bold;
+        }
+
+        /* --- Dashboard View --- */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-card);
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            color: var(--color-gold);
+            font-family: var(--font-heading);
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .status-pending { background: rgba(230, 126, 34, 0.2); color: #e67e22; }
+        .status-confirmed { background: rgba(39, 174, 96, 0.2); color: #27ae60; }
+        .status-cancelled { background: rgba(231, 76, 60, 0.2); color: #c0392b; }
+
+        /* --- Toast Notification --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1001;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border-left: 4px solid var(--color-gold);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .booking-container { grid-template-columns: 1fr; }
+            nav ul { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #1a1a1a; padding: 20px; border-bottom: 1px solid var(--color-gold); }
+            nav ul.show { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo" onclick="app.router('home')">AURUM</a>
+        <button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="#" onclick="app.router('home')">Home</a></li>
+                <li id="nav-login"><a href="#" onclick="app.router('auth')">Login / Join</a></li>
+                <li id="nav-booking" style="display:none;"><a href="#" onclick="app.router('booking')">Book Now</a></li>
+                <li id="nav-dashboard" style="display:none;"><a href="#" onclick="app.router('dashboard')">Dashboard</a></li>
+                <li id="nav-logout" style="display:none;"><a href="#" onclick="app.auth.logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME SECTION -->
+        <section id="home" class="view-section active">
+            <div class="hero">
+                <h1>Redefine Your Style</h1>
+                <p>Experience the pinnacle of luxury grooming and spa treatments in an atmosphere of elegance and tranquility.</p>
+                <button class="btn btn-primary" onclick="app.router('booking')">Book Appointment</button>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-cut"></i>
+                    <h3>Precision Cuts</h3>
+                    <p>Master stylists trained in the latest trends.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Luxury Spa</h3>
+                    <p>Rejuvenate your body and mind with our exclusive treatments.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Premium Care</h3>
+                    <p>Only the finest products for our valued clientele.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTH SECTION -->
+        <section id="auth" class="view-section">
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div id="login-form">
+                    <h2>Member Login</h2>
+                    <form onsubmit="app.auth.login(event)">
+                        <input type="email" id="login-email" placeholder="Email Address" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="submit" class="btn btn-primary" style="width:100%">Enter</button>
+                    </form>
+                    <div class="auth-toggle">
+                        New to Aurum? <span onclick="app.auth.toggleAuth('signup')">Create Account</span>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" style="display:none;">
+                    <h2>Join The Club</h2>
+                    <form onsubmit="app.auth.signup(event)">
+                        <input type="text" id="signup-name" placeholder="Full Name" required>
+                        <input type="email" id="signup-email" placeholder="Email Address" required>
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                        <button type="submit" class="btn btn-primary" style="width:100%">Register</button>
+                    </form>
+                    <div class="auth-toggle">
+                        Already a member? <span onclick="app.auth.toggleAuth('login')">Login</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING SECTION -->
+        <section id="booking" class="view-section">
+            <h2 style="font-family: var(--font-heading); color: var(--color-gold); margin-bottom: 20px; text-align: center;">Select Your Experience</h2>
+            
+            <div class="booking-container">
+                <!-- Service Selection -->
+                <div class="service-list" id="service-list-container">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Booking Details -->
+                <div class="booking-form-panel">
+                    <h3 style="margin-bottom: 20px; font-family: var(--font-heading);">Appointment Details</h3>
+                    <div id="selected-service-display" style="margin-bottom: 15px; color: var(--color-gold); font-weight: bold;">
+                        Select a service...
+                    </div>
+
+                    <label>Preferred Date</label>
+                    <input type="date" id="booking-date" onchange="app.booking.renderTimeSlots()">
+
+                    <label>Available Time Slots</label>
+                    <div class="time-slots" id="time-slots-container">
+                        <div style="grid-column: span 3; color: #666; text-align: center;">Please select a date first</div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="app.booking.confirmBooking()">Confirm Booking</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="view-section">
+            <div class="dashboard-header">
+                <h2 id="dashboard-title">My Appointments</h2>
+                <div id="user-info" style="color: var(--color-gold);"></div>
+            </div>
+            
+            <div class="table-responsive">
+                <table id="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-body">
+                        <!-- Injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <p id="no-appointments-msg" style="text-align: center; margin-top: 20px; color: #666; display: none;">No appointments found.</p>
+        </section>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast">Message here</div>
+
+    <script>
+        /**
+         * AURUM SPA Application
+         * Simulates a React/Node architecture using Vanilla JS and LocalStorage.
+         */
+
+        // --- Mock Database & Config ---
+        const services = [
+            { id: 1, name: "Classic Haircut", price: "$50", duration: "45m" },
+            { id: 2, name: "Beard Sculpting", price: "$35", duration: "30m" },
+            { id: 3, name: "Full Spa Treatment", price: "$120", duration: "90m" },
+            { id: 4, name: "Hair Coloring", price: "$90", duration: "120m" }
+        ];
+
+        const timeSlots = ["10:00", "11:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+
+        // --- Utility Functions ---
+        const $ = (id) => document.getElementById(id);
+        const showToast = (msg) => {
+            const t = $("toast");
+            t.textContent = msg;
+            t.className = "show";
+            setTimeout(() => { t.className = t.className.replace("show", ""); }, 3000);
+        };
+
+        const toggleMenu = () => {
+            $("nav-links").classList.toggle("show");
+        };
+
+        // --- Core Application Logic ---
+        const app = {
+            state: {
+                currentUser: null,
+                view: 'home',
+                selectedService: null,
+                selectedDate: null,
+                selectedTime: null
+            },
+
+            init: () => {
+                // Initialize Database if empty
+                if (!localStorage.getItem('aurum_users')) {
+                    const defaultAdmin = { email: 'admin@salon.com', password: 'admin123', name: 'Admin', role: 'admin' };
+                    localStorage.setItem('aurum_users', JSON.stringify([defaultAdmin]));
+                }
+                if (!localStorage.getItem('aurum_appointments')) {
+                    localStorage.setItem('aurum_appointments', JSON.stringify([]));
+                }
+
+                // Check for persistent session
+                const sessionUser = sessionStorage.getItem('aurum_session');
+                if (sessionUser) {
+                    app.state.currentUser = JSON.parse(sessionUser);
+                    app.updateNav();
+                }
+
+                // Set default date picker to today
+                const today = new Date().toISOString().split('T')[0];
+                $('booking-date').setAttribute('min', today);
+
+                // Initial Route
+                app.router('home');
+            },
+
+            // --- Router System ---
+            router: (viewName) => {
+                // Guard clauses
+                if ((viewName === 'booking' || viewName === 'dashboard') && !app.state.currentUser) {
+                    showToast("Please login to access this feature.");
+                    app.router('auth');
+                    return;
+                }
+
+                // Update State
+                app.state.view = viewName;
+
+                // DOM Manipulation
+                document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+                $(viewName).classList.add('active');
+                
+                // Close mobile menu if open
+                $("nav-links").classList.remove("show");
+
+                // View specific logic
+                if (viewName === 'booking') {
+                    app.booking.renderServices();
+                } else if (viewName === 'dashboard') {
+                    app.dashboard.render();
+                }
+            },
+
+            // --- Authentication Module ---
+            auth: {
+                toggleAuth: (mode) => {
+                    if (mode === 'signup') {
+                        $('login-form').style.display = 'none';
+                        $('signup-form').style.display = 'block';
+                    } else {
+                        $('login-form').style.display = 'block';
+                        $('signup-form').style.display = 'none';
+                    }
+                },
+
+                signup: (e) => {
+                    e.preventDefault();
+                    const name = $('signup-name').value;
+                    const email = $('signup-email').value;
+                    const pass = $('signup-password').value;
+
+                    const users = JSON.parse(localStorage.getItem('aurum_users'));
+                    
+                    if (users.find(u => u.email === email)) {
+                        showToast("Email already registered.");
+                        return;
+                    }
+
+                    const newUser = { email, password: pass, name, role: 'user' };
+                    users.push(newUser);
+                    localStorage.setItem('aurum_users', JSON.stringify(users));
+                    
+                    showToast("Account created! Please login.");
+                    app.auth.toggleAuth('login');
+                },
+
+                login: (e) => {
+                    e.preventDefault();
+                    const email = $('login-email').value;
+                    const pass = $('login-password').value;
+
+                    const users = JSON.parse(localStorage.getItem('aurum_users'));
+                    const user = users.find(u => u.email === email && u.password === pass);
+
+                    if (user) {
+                        app.state.currentUser = user;
+                        sessionStorage.setItem('aurum_session', JSON.stringify(user));
+                        app.updateNav();
+                        showToast(`Welcome back, ${user.name}`);
+                        
+                        // Redirect based on role
+                        if(user.role === 'admin') {
+                            app.router('dashboard');
+                        } else {
+                            app.router('home');
+                        }
+                    } else {
+                        showToast("Invalid email or password.");
+                    }
+                },
+
+                logout: () => {
+                    app.state.currentUser = null;
+                    sessionStorage.removeItem('aurum_session');
+                    app.updateNav();
+                    app.router('home');
+                    showToast("Logged out successfully.");
+                }
+            },
+
+            updateNav: () => {
+                const user = app.state.currentUser;
+                if (user) {
+                    $('nav-login').style.display = 'none';
+                    $('nav-booking').style.display = 'block';
+                    $('nav-dashboard').style.display = 'block';
+                    $('nav-logout').style.display = 'block';
+                    
+                    if (user.role === 'admin') {
+                        $('nav-dashboard').textContent = 'Admin Panel';
+                    } else {
+                        $('nav-dashboard').textContent = 'My Dashboard';
+                    }
+                } else {
+                    $('nav-login').style.display = 'block';
+                    $('nav-booking').style.display = 'none';
+                    $('nav-dashboard').style.display = 'none';
+                    $('nav-logout').style.display = 'none';
+                }
+            },
+
+            // --- Booking Module ---
+            booking: {
+                renderServices: () => {
+                    const container = $('service-list-container');
+                    container.innerHTML = services.map(s => `
+                        <div class="service-card" id="service-${s.id}" onclick="app.booking.selectService(${s.id})">
+                            <div>
+                                <h3>${s.name}</h3>
+                                <small style="color:#888">${s.duration}</small>
+                            </div>
+                            <div style="color: var(--color-gold); font-weight: bold;">${s.price}</div>
+                        </div>
+                    `).join('');
+                },
+
+                selectService: (id) => {
+                    // Remove previous selection
+                    document.querySelectorAll('.service-card').forEach(el => el.classList.remove('selected'));
+                    
+                    // Select new
+                    $(`service-${id}`).classList.add('selected');
+                    app.state.selectedService = services.find(s => s.id === id);
+                    $('selected-service-display').textContent = `Selected: ${app.state.selectedService.name} (${app.state.selectedService.price})`;
+                },
+
+                renderTimeSlots: () => {
+                    const dateVal = $('booking-date').value;
+                    if (!dateVal) return;
+
+                    app.state.selectedDate = dateVal;
+                    const container = $('time-slots-container');
+                    
+                    // Simple logic: Just show slots. In a real app, we would filter out booked ones from DB.
+                    container.innerHTML = timeSlots.map(time => `
+                        <div class="time-slot" id="slot-${time}" onclick="app.booking.selectTime('${time}')">${time}</div>
+                    `).join('');
+                },
+
+                selectTime: (time) => {
+                    document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+                    $(`slot-${time}`).classList.add('selected');
+                    app.state.selectedTime = time;
+                },
+
+                confirmBooking: () => {
+                    if (!app.state.selectedService) return showToast("Please select a service.");
+                    if (!$('booking-date').value) return showToast("Please select a date.");
+                    if (!app.state.selectedTime) return showToast("Please select a time slot.");
+
+                    // Save to Database
+                    const newBooking = {
+                        id: Date.now(),
+                        userEmail: app.state.currentUser.email,
+                        userName: app.state.currentUser.name,
+                        service: app.state.selectedService.name,
+                        price: app.state.selectedService.price,
+                        date: $('booking-date').value,
+                        time: app.state.selectedTime,
+                        status: 'pending'
+                    };
+
+                    const bookings = JSON.parse(localStorage.getItem('aurum_appointments'));
+                    bookings.push(newBooking);
+                    localStorage.setItem('aurum_appointments', JSON.stringify(bookings));
+
+                    showToast("Booking Confirmed!");
+                    
+                    // Reset form
+                    app.state.selectedService = null;
+                    app.state.selectedTime = null;
+                    $('booking-date').value = '';
+                    $('selected-service-display').textContent = "Select a service...";
+                    
+                    app.router('dashboard');
+                }
+            },
+
+            // --- Dashboard Module ---
+            dashboard: {
+                render: () => {
+                    const user = app.state.currentUser;
+                    const bookings = JSON.parse(localStorage.getItem('aurum_appointments'));
+                    const tbody = $('appointments-body');
+                    const table = $('appointments-table');
+                    const title = $('dashboard-title');
+                    const noMsg = $('no-appointments-msg');
+
+                    tbody.innerHTML = '';
+                    
+                    let filteredBookings = [];
+
+                    if (user.role === 'admin') {
+                        title.textContent = "Admin Dashboard - All Appointments";
+                        filteredBookings = bookings; // Admin sees all
+                    } else {
+                        title.textContent = "My Appointments";
+                        filteredBookings = bookings.filter(b => b.userEmail === user.email);
+                    }
+
+                    // Sort by date (newest first)
+                    filteredBookings.sort((a, b) => b.id - a.id);
+
+                    if (filteredBookings.length === 0) {
+                        table.style.display = 'none';
+                        noMsg.style.display = 'block';
+                    } else {
+                        table.style.display = 'table';
+                        noMsg.style.display = 'none';
+                        
+                        tbody.innerHTML = filteredBookings.map(b => {
+                            // Actions based on role and status
+                            let actionBtn = '';
+                            if (user.role === 'admin') {
+                                if (b.status === 'pending') {
+                                    actionBtn = `<button class="btn" style="font-size:0.7rem; padding: 5px 10px;" onclick="app.dashboard.updateStatus(${b.id}, 'confirmed')">Confirm</button>`;
+                                } else if (b.status === 'confirmed') {
+                                    actionBtn = `<button class="btn" style="font-size:0.7rem; padding: 5px 10px;" onclick="app.dashboard.updateStatus(${b.id}, 'pending')">Undo</button>`;
+                                }
+                            } else {
+                                // User action
+                                if (b.status !== 'cancelled') {
+                                    actionBtn = `<button class="btn btn-danger" style="font-size:0.7rem; padding: 5px 10px;" onclick="app.dashboard.updateStatus(${b.id}, 'cancelled')">Cancel</button>`;
+                                }
+                            }
+
+                            return `
+                                <tr>
+                                    <td>#${b.id.toString().slice(-4)}</td>
+                                    <td>${b.service} <br><small style="color:#888">${b.userName || user.email}</small></td>
+                                    <td>${b.date}</td>
+                                    <td>${b.time}</td>
+                                    <td><span class="status-badge status-${b.status}">${b.status}</span></td>
+                                    <td>${actionBtn}</td>
+                                </tr>
+                            `;
+                        }).join('');
+                    }
+                },
+
+                updateStatus: (id, newStatus) => {
+                    const bookings = JSON.parse(localStorage.getItem('aurum_appointments'));
+                    const index = bookings.findIndex(b => b.id === id);
+                    
+                    if (index !== -1) {
+                        bookings[index].status = newStatus;
+                        localStorage.setItem('aurum_appointments', JSON.stringify(bookings));
+                        app.dashboard.render();
+                        showToast(`Appointment ${newStatus}`);
+                    }
+                }
+            }
+        };
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', app.init);
+
+    </script>
+</body>
+</html>
